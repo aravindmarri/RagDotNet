@@ -2,9 +2,12 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- DocumentExtraction and the PdfPig provider are previews: they ship as
+         "for evaluation" diagnostics that fail the build until you opt in. -->
+    <NoWarn>$(NoWarn);CTDE0001;MEDE0001;EXTEXP0019</NoWarn>
   </PropertyGroup>
 
   <!-- Let the test/eval project reach the internal Rag types. -->
@@ -21,8 +24,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="CommunityToolkit.DocumentExtraction.PdfPig" Version="1.0.0-preview" />
     <PackageReference Include="CommunityToolkit.VectorData.InMemory" Version="1.0.1" />
-    <PackageReference Include="Microsoft.Extensions.AI" Version="10.11.0" />
+    <PackageReference Include="Microsoft.Extensions.AI" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DataIngestion" Version="11.0.1-preview.1.26570.2" />
+    <PackageReference Include="Microsoft.ML.Tokenizers.Data.O200kBase" Version="3.0.0" />
     <PackageReference Include="OllamaSharp" Version="5.5.0" />
   </ItemGroup>
 

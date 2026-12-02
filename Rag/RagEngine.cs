@@ -1,4 +1,4 @@
-using CommunityToolkit.VectorData.InMemory;
+﻿using CommunityToolkit.VectorData.InMemory;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.VectorData;
 using OllamaSharp;
@@ -38,19 +38,31 @@ internal sealed class RagEngine
 
         int count = 0;
         foreach (LoadedDocument doc in documents)
+            count += await IndexChunksAsync(doc.Source, TextChunker.Chunk(doc.Text));
+
+        return count;
+    }
+
+    /// <summary>
+    /// Embeds and stores chunks that were already split by the caller (for example
+    /// by a header-aware chunker). Returns the chunk count.
+    /// </summary>
+    public async Task<int> IndexChunksAsync(string source, IEnumerable<string> chunks)
+    {
+        await _collection.EnsureCollectionExistsAsync();
+
+        int count = 0;
+        foreach (string chunk in chunks)
         {
-            foreach (string chunk in TextChunker.Chunk(doc.Text))
+            ReadOnlyMemory<float> vector = await _embedder.GenerateVectorAsync(chunk);
+            await _collection.UpsertAsync(new DocChunk
             {
-                ReadOnlyMemory<float> vector = await _embedder.GenerateVectorAsync(chunk);
-                await _collection.UpsertAsync(new DocChunk
-                {
-                    Key = Guid.NewGuid(),
-                    Source = doc.Source,
-                    Text = chunk,
-                    Vector = vector,
-                });
-                count++;
-            }
+                Key = Guid.NewGuid(),
+                Source = source,
+                Text = chunk,
+                Vector = vector,
+            });
+            count++;
         }
 
         return count;
@@ -97,7 +109,8 @@ internal sealed class RagEngine
             new(ChatRole.User, $"Context:\n{context}\n\nQuestion: {question}"),
         };
 
-        ChatResponse response = await _chat.GetResponseAsync(messages);
+        // Temperature 0 keeps answers repeatable, which matters when you compare runs.
+        ChatResponse response = await _chat.GetResponseAsync(messages, new ChatOptions { Temperature = 0 });
         return new RagAnswer(response.Text.Trim(), matches);
     }
 }

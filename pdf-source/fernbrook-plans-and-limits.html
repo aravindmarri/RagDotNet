@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Fernbrook Notes: Plans and Limits</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Fernbrook Notes: Plans and Limits</h1>
+<p class="meta">Customer handbook, version 3.2. Fernbrook Notes is a fictional product used as sample data.</p>
+
+<h2>Choosing a plan</h2>
+<p>Fernbrook Notes has three plans. Free is for individuals trying the product. Team adds shared workspaces, higher limits and email support. Business adds single sign-on, longer audit history and faster support. You can change plans at any time from Settings, Billing. Upgrades apply immediately; downgrades apply at the end of the current billing period.</p>
+
+<h2>Plan comparison</h2>
+<table>
+<thead><tr><th>Limit</th><th>Free</th><th>Team</th><th>Business</th></tr></thead>
+<tbody>
+<tr><td>Price per user per month</td><td>$0</td><td>$8</td><td>$15</td></tr>
+<tr><td>Storage per user</td><td>2 GB</td><td>50 GB</td><td>250 GB</td></tr>
+<tr><td>API requests per minute</td><td>60</td><td>600</td><td>3,000</td></tr>
+<tr><td>Maximum file upload</td><td>25 MB</td><td>250 MB</td><td>2 GB</td></tr>
+<tr><td>Version history</td><td>7 days</td><td>90 days</td><td>Unlimited</td></tr>
+<tr><td>Audit log retention</td><td>Not available</td><td>90 days</td><td>400 days</td></tr>
+<tr><td>Single sign-on (SAML)</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Support first response</td><td>Community forum</td><td>1 business day</td><td>4 hours</td></tr>
+</tbody></table>
+
+<h2>API rate limits</h2>
+<p>Every API key is limited to the requests-per-minute value of the workspace plan shown in the comparison table. The limit is counted per workspace, not per key, so creating more keys does not raise it. When a workspace goes over its limit, the API responds with HTTP 429 Too Many Requests and a Retry-After header that says how many seconds to wait. Clients should back off and retry after that delay instead of retrying immediately.</p>
+<p>Bulk import endpoints are counted separately and allow 10 import jobs per hour on every plan.</p>
+
+<h2>Data retention</h2>
+<h3>Deleted notes</h3>
+<p>Deleted notes move to the workspace trash and stay there for 30 days. After 30 days they are permanently purged and cannot be restored by support.</p>
+<h3>Backups</h3>
+<p>Fernbrook takes encrypted snapshots of every workspace once a day. Snapshots are kept for 35 days and are stored in a second region. Restoring a snapshot replaces the whole workspace, so support asks the workspace owner to confirm in writing first.</p>
+<h3>Exports</h3>
+<p>When you export a workspace, the download link stays valid for 7 days. After that, start a new export.</p>
+
+<h2>Single sign-on</h2>
+<p>Single sign-on with SAML 2.0 is available on the Business plan. Workspace owners configure it under Settings, Security by uploading the identity provider metadata file. Once single sign-on is enforced, password sign-in is turned off for every member except the workspace owner, who keeps a recovery password.</p>
+
+<footer>Sample document created for the RagDotNet PDF demo on blogs.aravindmarri.com. Fernbrook Notes, its plans and its prices are fictional. Licence: CC0 1.0 (public domain dedication).</footer>
+</body></html>

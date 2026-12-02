@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Fernbrook Notes: Incident Runbook</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Fernbrook Notes: Incident Runbook</h1>
+<p class="meta">Engineering operations, revision 7. Fernbrook Notes is a fictional product used as sample data.</p>
+
+<h2>Purpose</h2>
+<p>This runbook tells the on-call engineer how to classify an incident, who to page, how often to update customers and how to close the incident. If you are unsure about the severity, pick the higher one; you can always lower it later.</p>
+
+<h2>Severity levels</h2>
+<table>
+<thead><tr><th>Severity</th><th>Example</th><th>First response</th><th>Who is paged</th><th>Status page updates</th></tr></thead>
+<tbody>
+<tr><td>SEV1</td><td>No customer can open notes</td><td>15 minutes</td><td>On-call engineer and engineering manager</td><td>Every 30 minutes</td></tr>
+<tr><td>SEV2</td><td>Sync delayed more than 10 minutes in one region</td><td>30 minutes</td><td>On-call engineer</td><td>Every 60 minutes</td></tr>
+<tr><td>SEV3</td><td>One third-party integration failing</td><td>4 business hours</td><td>Owning team channel</td><td>Not required</td></tr>
+<tr><td>SEV4</td><td>Cosmetic bug in the editor</td><td>Next sprint planning</td><td>Nobody</td><td>Not required</td></tr>
+</tbody></table>
+
+<h2>Opening an incident</h2>
+<p>Create the incident in the tracker, set the severity, and post the incident link in the #incidents channel. For SEV1 and SEV2, also open a bridge call and assign an incident commander. The incident commander coordinates; they should not be the person fixing the problem.</p>
+
+<h2>Rotating a leaked API key</h2>
+<p>If an API key appears in a public repository, treat it as SEV2 until proven otherwise. Revoke the key from the admin console first, then issue a new key to the owner, then search the access logs for requests made with the old key during the last 14 days. Do not wait for the owner to confirm before revoking.</p>
+
+<h2>Restoring a workspace from backup</h2>
+<p>Restores need approval from two people: the incident commander and a member of the data team. A restore of a typical workspace takes up to 2 hours. Tell the customer the restore point (date and time of the snapshot) before you start, because notes created after it will be lost.</p>
+
+<h2>Closing an incident</h2>
+<p>Close the incident once the fix is confirmed and monitoring has been normal for 30 minutes. A blameless post-incident review is required for SEV1 and SEV2 and must be published within 5 business days.</p>
+
+<footer>Sample document created for the RagDotNet PDF demo on blogs.aravindmarri.com. Fernbrook Notes and this runbook are fictional. Licence: CC0 1.0 (public domain dedication).</footer>
+</body></html>

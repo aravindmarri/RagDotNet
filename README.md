@@ -38,7 +38,7 @@ RagDotNet/
 
 ## Stack
 
-- **.NET 10** console app
+- **.NET 11** console app
 - **Microsoft.Extensions.AI** — `IChatClient`, `IEmbeddingGenerator`
 - **Microsoft.Extensions.VectorData** — vector store abstractions
 - **CommunityToolkit.VectorData.InMemory** — in-memory vector store
@@ -84,3 +84,20 @@ also works in scripts and CI.
   the same.
 - **Tune retrieval:** adjust `topK` in `RagEngine.AskAsync`, or the `maxWords`
   and `overlapWords` in `TextChunker`.
+
+## PDFs (DocumentExtractionClient, preview)
+
+PDFs in `docs/` are indexed too, in one of two ways:
+
+```bash
+dotnet run -c Release -- --pdf plain        # PdfPig words joined with spaces + 120-word chunks
+dotnet run -c Release -- --pdf structured   # DocumentExtractionClient (PdfPig provider) + HeaderChunker (default)
+dotnet run -c Release -- --pdf plain --eval # score the 10 questions in Rag/PdfQuestions.cs
+dotnet run -c Release -- --show-chunks      # print the PDF chunks and exit
+```
+
+The structured path uses `PdfPigDocumentExtractionClient` with the Docstrum page segmenter and a
+font-size role callback (`Rag/StructuredPdfReader.cs`), rebuilds table rows from block geometry,
+and splits by heading with `HeaderChunker` (`Rag/SectionChunks.cs`). All three packages are
+previews; the project opts in with `NoWarn` for CTDE0001, MEDE0001 and EXTEXP0019.
+The sample PDFs describe a fictional product and are CC0 (HTML sources in `pdf-source/`, printed to PDF with Microsoft Edge).
